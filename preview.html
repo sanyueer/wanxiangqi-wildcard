@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>王者万象棋 S1 外卡赛 · 浏览器预览</title>
+<style>
+/* ===== 设计系统（与原小程序 app.wxss 一致的配色） ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #0052CC; --ink: #333333; --orange: #FF9900;
+  --tint: #E6F0FF; --line: #D6E4FF; --muted: #7A8699;
+  --amber-bg: #FFF7EC; --amber-line: #FFE0B2; --amber-ink: #B36B00;
+}
+body {
+  background: #e9edf5; color: var(--ink);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 24px; gap: 32px; flex-wrap: wrap;
+}
+a { color: var(--blue); }
+
+/* 手机框 */
+.phone {
+  width: 390px; height: 800px; background: #F4F6FA;
+  border-radius: 40px; box-shadow: 0 20px 60px rgba(0,40,120,.25);
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 8px solid #0c1c33;
+}
+.topbar {
+  flex: 0 0 auto; background: var(--blue); color: #fff;
+  display: flex; align-items: center; padding: 16px 16px;
+}
+.topbar .bk { width: 60px; font-size: 22px; cursor: pointer; color: #cfe0ff; }
+.topbar .tt { flex: 1; text-align: center; font-size: 16px; font-weight: 700; }
+.topbar .ghost { width: 60px; }
+.screen { flex: 1; overflow-y: auto; padding: 16px 16px 32px; }
+
+/* 通用组件 */
+.card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 8px rgba(0,82,204,.06); }
+.card.tint { background: var(--tint); }
+.card.amber { background: var(--amber-bg); }
+.card.line { box-shadow: none; border: 1px solid var(--line); }
+.eyebrow { font-size: 11px; letter-spacing: 2px; color: var(--blue); text-transform: uppercase; }
+.h1 { font-size: 22px; font-weight: 700; color: var(--blue); line-height: 1.3; }
+.h2 { font-size: 18px; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+.h3 { font-size: 16px; font-weight: 700; color: var(--ink); }
+.h4 { font-size: 14px; font-weight: 700; color: var(--blue); }
+.sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.muted { color: var(--muted); }
+.mono { font-family: Consolas, Menlo, monospace; color: var(--blue); }
+.orange { color: var(--orange); }
+.amber-ink { color: var(--amber-ink); }
+.center { text-align: center; }
+.big-num { font-size: 40px; font-weight: 700; color: var(--blue); line-height: 1.1; font-family: Consolas, monospace; }
+
+.btn { display: block; text-align: center; font-size: 15px; padding: 13px 0; border-radius: 12px; background: #fff; color: var(--blue); border: 1.5px solid var(--blue); margin-top: 10px; cursor: pointer; user-select: none; }
+.btn:hover { background: var(--tint); }
+.btn-fill { background: var(--blue); color: #fff; }
+.btn-fill:hover { opacity: .88; background: var(--blue); }
+.btn-warn { border-color: var(--orange); color: var(--amber-ink); background: var(--amber-bg); }
+.btn-dis { border-color: #DDE3EC; color: #B6BFCC; background: #fff; cursor: not-allowed; }
+.btn-sm { padding: 9px 0; font-size: 13px; }
+
+.tag { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 7px; background: var(--tint); color: var(--blue); margin-right: 6px; }
+.tag.o { background: var(--amber-bg); color: var(--amber-ink); }
+.tag.g { background: #E8F6EE; color: #1B7F4B; }
+.tag.gray { background: #F0F2F5; color: var(--muted); }
+
+.row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #EEF3FC; font-size: 14px; }
+.row:last-child { border-bottom: none; }
+.row .k { color: var(--muted); }
+.row .v { color: var(--blue); font-family: Consolas, Menlo, monospace; }
+
+.divider { height: 1px; background: var(--line); margin: 14px 0; }
+.banner { background: var(--tint); color: var(--blue); border-radius: 10px; padding: 11px; font-size: 13px; margin-bottom: 12px; }
+.banner.o { background: var(--amber-bg); color: var(--amber-ink); }
+.label { font-size: 12px; color: var(--muted); margin: 6px 0 8px; }
+
+.field { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 11px 12px; font-size: 14px; margin-bottom: 10px; color: var(--ink); }
+.field.on { border-color: var(--blue); background: var(--tint); color: var(--blue); }
+
+.steps { display: flex; margin-bottom: 14px; }
+.steps .step { flex: 1; text-align: center; font-size: 12px; color: var(--muted); padding: 10px 0; border-bottom: 3px solid var(--line); }
+.steps .step.on { color: var(--blue); border-bottom-color: var(--blue); font-weight: 700; }
+
+.li { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid var(--line); border-radius: 11px; padding: 13px; margin-bottom: 9px; font-size: 14px; background: #fff; }
+.li.sel { border-color: var(--blue); background: var(--tint); }
+.li .n { font-family: Consolas, monospace; color: var(--blue); font-weight: 700; }
+.li .sub { font-size: 11px; }
+
+.roles { display: flex; background: var(--tint); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+.role { flex: 1; text-align: center; padding: 10px 0; font-size: 13px; color: var(--blue); border-radius: 9px; cursor: pointer; }
+.role.on { background: var(--blue); color: #fff; font-weight: 700; }
+
+.entry-item { display: flex; align-items: center; background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 6px rgba(0,82,204,.05); cursor: pointer; }
+.entry-item:hover { border: 1px solid var(--blue); }
+.entry-item .ico { font-size: 24px; margin-right: 12px; }
+.entry-item .t { font-size: 15px; font-weight: 700; }
+.entry-item .d { font-size: 12px; color: var(--muted); }
+.entry-item .ar { margin-left: auto; color: #B6BFCC; font-size: 20px; }
+
+.kbd { display: flex; gap: 8px; margin-bottom: 6px; }
+.key { flex: 1; border: 1.5px solid var(--line); text-align: center; font-size: 22px; font-family: Consolas, monospace; color: var(--blue); padding: 12px 0; border-radius: 10px; background: #fff; cursor: pointer; }
+.key.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.stat-grid { display: flex; gap: 8px; margin-bottom: 14px; }
+.stat { flex: 1; background: #fff; border-radius: 10px; padding: 12px 6px; text-align: center; border: 1px solid var(--line); }
+.stat.o { border-color: var(--amber-line); background: var(--amber-bg); }
+.stat .lab { font-size: 11px; color: var(--muted); }
+.stat.o .lab { color: var(--amber-ink); }
+.stat .val { font-size: 22px; font-weight: 700; color: var(--blue); font-family: Consolas, monospace; }
+.stat.o .val { color: var(--orange); }
+
+.tabs { display: flex; background: var(--tint); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+.tab { flex: 1; text-align: center; padding: 8px 0; font-size: 11px; color: var(--blue); border-radius: 8px; cursor: pointer; }
+.tab.on { background: var(--blue); color: #fff; font-weight: 700; }
+
+.table-no { font-size: 58px; font-weight: 700; color: var(--blue); font-family: Consolas, monospace; line-height: 1.1; margin: 6px 0; }
+.big-check { width: 52px; height: 52px; margin: 0 auto; border-radius: 50%; background: var(--blue); color: #fff; font-size: 32px; line-height: 52px; text-align: center; }
+.rank-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEF3FC; font-size: 14px; }
+.rank-row.me { background: var(--tint); margin: 0 -18px; padding: 10px 18px; }
+.rk { width: 26px; height: 26px; border-radius: 50%; text-align: center; line-height: 26px; font-family: Consolas, monospace; color: var(--muted); margin-right: 10px; font-size: 12px; }
+.rk.adv { background: #E8F6EE; color: #1B7F4B; font-weight: 700; }
+.pts { font-family: Consolas, monospace; color: var(--blue); font-weight: 700; }
+
+/* 侧边说明卡 */
+.side { width: 300px; color: #33415c; }
+.side h3 { color: var(--blue); margin-bottom: 10px; }
+.side p { font-size: 13px; line-height: 1.7; margin-bottom: 8px; }
+.side code { background: #eef2f9; padding: 1px 6px; border-radius: 5px; font-size: 12px; color: var(--blue); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <span class="bk" onclick="A.go('home')">‹</span>
+    <span class="tt" id="title">王者万象棋 S1 外卡赛</span>
+    <span class="ghost"></span>
+  </div>
+  <div class="screen" id="screen" onclick="handleClick(event)"></div>
+</div>
+
+<div class="side">
+  <h3>浏览器预览说明</h3>
+  <p>这是小程序 15 个页面的<strong>网页还原版</strong>，双击本文件用浏览器打开即可，<strong>无需上传、无需微信开发者工具</strong>。</p>
+  <p>右上角可切换 <strong>选手端 / 裁判端 / 运营后台</strong>，点按钮即可走完整流程（报名 → 抽签 → 入场确认 → 补位 → 到桌签到 → 计分）。</p>
+  <p>数据与逻辑和小程序 <code>store.js</code> 一致（本页内置 mock），真实后端见 <code>server/</code> 目录的 Go 服务。</p>
+  <p>要恢复初始状态点任意页底部的「重置演示数据」。</p>
+</div>
+
+<script>
+/* ===================== 状态（对应 store.js / mock.js） ===================== */
+const S = {
+  config: { name:'王者万象棋 S1 外卡赛', regLimit:512, admitCount:128, perTable:4, rounds:4, points:[6,4,2,1], advanceCount:8, radius:5, entryWindow:'开赛前 90 ~ 30 分钟', walkinWindowMin:15, walkinConfirmMin:10, scoreFixMin:5 },
+  me: { regNo:'WC-0871', name:'无双·星轨', phone:'13800136721', idNo:'330106199801011234', wechat:'wxid_star2026', qq:'1088123456', age:22, status:'playing', entryConfirmed:true, entryDistance:'0.4', tableCheckedIn:false, tableNo:'T-03', seat:2, points:6, rank:1 },
+  draw: { pool:512, admit:128, seed:'WC-S1 / 09-12 21:00', time:'2026-09-12 21:00:03', myResult:'中签' },
+  entry: { self:106, manual:12, absent:10, walkinAdmitted:10, review:2 },
+  walkin: { open:true, remainSec:761, vacancy:10, submitted:37, myNo:'', myStatus:'idle', seed:'', drawDone:false },
+  round: { current:2, total:4 },
+  tables: [
+    { no:'T-03', zone:'A 区', referee:'王', seatDesc:'靠窗第三排', scored:false,
+      players:[{name:'青冥客',seat:1,present:true,rank:0},{name:'无双·星轨',seat:2,present:false,rank:0},{name:'棋盘上的猫',seat:3,present:true,rank:0},{name:'长夜未明',seat:4,present:true,rank:0}] },
+    { no:'T-04', zone:'B 区', referee:'王', seatDesc:'中间第二排', scored:false,
+      players:[{name:'孤舟一叶',seat:1,present:true,rank:0},{name:'白鹿衔花',seat:2,present:true,rank:0},{name:'霜刃',seat:3,present:true,rank:0},{name:'折柳',seat:4,present:true,rank:0}] },
+    { no:'T-05', zone:'B 区', referee:'王', seatDesc:'靠门第一排', scored:false,
+      players:[{name:'观山海',seat:1,present:true,rank:0},{name:'拾光',seat:2,present:true,rank:0},{name:'江晚吟',seat:3,present:false,rank:0},{name:'沈青梧',seat:4,present:false,rank:0}] }
+  ],
+  leaderboard: [ {name:'无双·星轨',points:6},{name:'青冥客',points:6},{name:'棋盘上的猫',points:4},{name:'长夜未明',points:4},{name:'孤舟一叶',points:2},{name:'白鹿衔花',points:2},{name:'霜刃',points:1},{name:'折柳',points:1},{name:'观山海',points:0},{name:'拾光',points:0} ],
+  myRounds: [ {round:1, table:'T-08', seat:1, rank:1, points:6} ],
+  referee: { loggedIn:true, name:'王', phone:'13900001234', tables:['T-03','T-04','T-05'] },
+  registrants: [
+    {regNo:'WC-0871',name:'无双·星轨',phone:'13800136721',status:'已入场',source:'自助确认',distance:'0.4 km'},
+    {regNo:'WC-0917',name:'孤舟一叶',phone:'13355667788',status:'待抽取',source:'补位报名',distance:'1.4 km',walkinNo:'B-0037'},
+    {regNo:'WC-0923',name:'听雨的人',phone:'13277889900',status:'已拦截',source:'补位报名',distance:'7.8 km'}
+  ],
+  logs: []
+};
+
+let role = 'player';          // player | referee | admin
+let view = 'home';
+let signupStep = 1, signupDone = false;
+let entryLoc = null;          // {d:0.3}
+let currentTable = 'T-03';
+let scoreSelected = ''; let scoreRanking = {}; let scoreStep = 'select'; let scoreConfirm = [];
+let adminTab = 'dispatch';
+
+/* ===================== 工具 ===================== */
+function pad(n){ return (n<10?'0':'')+n; }
+function now(){ const d=new Date(); const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()); }
+function log(a,dt){ S.logs.unshift({time:now(), action:a, detail:dt}); }
+function maskPhone(p){ return p.slice(0,3)+'****'+p.slice(-4); }
+function maskName(n){ return n[0]+'**'; }
+function maskId(id){ return id.slice(0,4)+'**********'+id.slice(-4); }
+
+/* ===================== 视图 ===================== */
+const TITLES = { home:'王者万象棋 S1 外卡赛', rules:'赛事规程与积分规则', signup:'赛事报名', draw:'抽签结果', entry:'入场确认参赛', walkin:'现场补位报名', 'walkin-result':'补位结果', table:'我的桌号', record:'积分榜与战绩', 'ref-tables':'我的桌台清单', 'ref-checkin':'到桌核验', 'ref-score':'录入名次', admin:'运营后台' };
+
+function statusText(s){
+  return {draft:'草稿',submitted:'已提交',verified:'验证通过 · 待抽签',selected:'已中签',entry:'已入场确认',playing:'参赛中',done:'已完赛'}[s] || s;
+}
+
+function V_home(){
+  if(role==='referee') return `
+    <div class="card">
+      <div class="h3">裁判工作台</div>
+      <div class="sub" style="margin:6px 0 14px;">裁判 ${S.referee.name} · 名下 3 张桌台（T-03 / T-04 / T-05）</div>
+      <div class="btn btn-fill" data-act="go" data-view="ref-tables">我的桌台清单</div>
+      <div class="btn" data-act="go" data-view="ref-checkin">到桌核验 / 代录</div>
+      <div class="btn" data-act="go" data-view="ref-score">录入名次</div>
+    </div>
+    <div class="card tint"><div class="h4">裁判能做什么？</div><div class="sub" style="margin-top:6px;">到桌核验 / 代录 · 点选名次 · 二次确认 · 限时修正 · 异常上报</div></div>`;
+  if(role==='admin') return `
+    <div class="card">
+      <div class="h3">运营后台</div>
+      <div class="sub" style="margin:6px 0 14px;">赛制配置 · 名单 · 现场调度 · 补位抽取 · 日志</div>
+      <div class="btn btn-fill" data-act="go" data-view="admin">进入运营后台</div>
+    </div>`;
+  // 选手端
+  const me = S.me;
+  return `
+    <div class="card">
+      <div class="row" style="border-bottom:none;padding-top:0;"><span class="h3">我的报名单</span><span class="tag">${statusText(me.status)}</span></div>
+      <div class="row"><span class="k">报名编号</span><span class="v">${me.regNo}</span></div>
+      <div class="row"><span class="k">姓名</span><span class="v">${maskName(me.name)}</span></div>
+      <div class="row"><span class="k">手机号</span><span class="v">${maskPhone(me.phone)}</span></div>
+      <div class="row"><span class="k">当前积分</span><span class="v">${me.points} 分 · 第 ${me.rank} 名</span></div>
+    </div>
+    <div class="banner">第 ${S.round.current} 轮 · ${me.tableCheckedIn ? '已到桌，等待开局' : '下一步：到桌签到（'+me.tableNo+' 座位 '+me.seat+'）'}</div>
+    <div class="h4" style="margin:6px 0 10px;">全流程入口</div>
+    <div class="entry-item" data-act="go" data-view="signup"><div class="ico">📝</div><div><div class="t">赛事报名</div><div class="d">手机号 + 实名 + 联系方式</div></div><div class="ar">›</div></div>
+    <div class="entry-item" data-act="go" data-view="draw"><div class="ico">🎯</div><div><div class="t">抽签结果</div><div class="d">可验证随机抽取</div></div><div class="ar">›</div></div>
+    <div class="entry-item" data-act="go" data-view="entry"><div class="ico">📍</div><div><div class="t">入场确认</div><div class="d">一级签到 · 5km 定位</div></div><div class="ar">›</div></div>
+    <div class="entry-item" data-act="go" data-view="walkin"><div class="ico">🎫</div><div><div class="t">现场补位</div><div class="d">扫码报名 + 超额抽取</div></div><div class="ar">›</div></div>
+    <div class="entry-item" data-act="go" data-view="table"><div class="ico">🪑</div><div><div class="t">我的桌号</div><div class="d">二级签到 · 到桌扫码</div></div><div class="ar">›</div></div>
+    <div class="entry-item" data-act="go" data-view="record"><div class="ico">🏆</div><div><div class="t">积分战绩</div><div class="d">积分榜 + 历轮成绩</div></div><div class="ar">›</div></div>`;
+}
+
+function V_rules(){
+  const c=S.config;
+  return `
+    <div class="card">
+      <div class="h2">赛事规程</div>
+      <div class="sub" style="margin-bottom:8px;">报名 · 抽签 · 签到 · 补位 · 计分规则</div>
+      <div style="font-size:13px;line-height:1.9;">① 报名需完成<b style="color:var(--blue)">手机号验证 + 身份证实名</b>，至少填微信/QQ 一项。<br>② 截止后<b style="color:var(--blue)">可验证随机抽取</b>正选。<br>③ 正选须<b style="color:var(--blue)">入场确认</b>（扫码+5km），未确认释放名额。<br>④ 空缺经<b style="color:var(--orange)">现场扫码补位</b>补足，超额现场抽取。<br>⑤ 每轮开赛前<b style="color:var(--orange)">到桌签到</b>。<br>⑥ 裁判<b style="color:var(--blue)">点选名次</b>，双确认后写入成绩。</div>
+    </div>
+    <div class="card">
+      <div class="h2">名次积分</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        ${c.points.map((p,i)=>`<div style="flex:1;border:1px solid ${i===3?'var(--amber-line)':'var(--blue)'};background:${i===3?'var(--amber-bg)':'#fff'};border-radius:10px;padding:10px 0;text-align:center;"><div style="font-size:11px;color:var(--muted);">第 ${i+1} 名</div><div style="font-size:24px;font-weight:700;color:${i===3?'var(--orange)':'var(--blue)'}">${p}</div></div>`).join('')}
+      </div>
+      <div class="h4">同分判定</div>
+      <div style="margin-top:6px;"><span class="tag">第一名次数</span><span class="muted">→</span><span class="tag">末轮名次</span><span class="muted">→</span><span class="tag">对手平均分</span><span class="muted">→</span><span class="tag o">加赛一局</span></div>
+    </div>
+    <div class="card tint">
+      <div class="row"><span class="k">每桌人数 / 轮次</span><span class="v">${c.perTable} / ${c.rounds}</span></div>
+      <div class="row"><span class="k">晋级人数</span><span class="v">前 ${c.advanceCount} 名</span></div>
+      <div class="row"><span class="k">允许操作半径</span><span class="v">${c.radius} km</span></div>
+    </div>`;
+}
+
+function V_signup(){
+  if(signupDone){
+    return `<div class="card center">
+      <div class="big-check">✓</div><div class="h2" style="margin-top:8px;">报名已提交</div><div class="sub">三要素验证通过，等待抽签</div>
+      <div class="divider"></div>
+      <div class="row"><span class="k">报名编号</span><span class="v">${S.me.regNo}</span></div>
+      <div class="row"><span class="k">手机号</span><span class="v">${maskPhone(S.me.phone)} ✓</span></div>
+      <div class="row"><span class="k">实名</span><span class="v">${maskName(S.me.name)} ✓</span></div>
+      <div class="row"><span class="k">状态</span><span class="v orange">待抽签</span></div>
+      <div class="btn btn-fill" data-act="alert" data-msg="已订阅抽签结果提醒（模拟）">开启抽签结果提醒</div>
+    </div>`;
+  }
+  return `
+    <div class="steps">
+      <div class="step on">手机号验证</div><div class="step ${signupStep>=2?'on':''}">身份证实名</div><div class="step ${signupStep>=3?'on':''}">联系方式</div>
+    </div>
+    ${signupStep===1 ? `
+      <div class="card">
+        <div class="banner">1 / 3 · 手机号验证</div>
+        <div class="field on">138 0013 6721　已验证 ✓</div>
+        <div class="sub center" style="margin:6px 0;">— 或手动输入 —</div>
+        <div class="field on">138 0013 6721</div>
+        <div style="display:flex;gap:8px;"><div class="field" style="flex:1;">验证码 6 位</div><div style="border:1.5px solid var(--blue);color:var(--blue);font-size:12px;padding:11px 10px;border-radius:10px;white-space:nowrap;">获取 59s</div></div>
+        <div class="btn btn-fill" data-act="signupStep" data-n="2">下一步</div>
+      </div>` : ''}
+    ${signupStep===2 ? `
+      <div class="card">
+        <div class="banner">2 / 3 · 身份证实名</div>
+        <div class="label">真实姓名</div><div class="field">无双·星轨</div>
+        <div class="label">身份证号码</div><div class="field">330106********1234</div>
+        <div class="sub" style="margin-bottom:8px;">仅填号码，<b style="color:var(--blue)">无需上传证件</b></div>
+        <div class="btn btn-fill" data-act="signupStep" data-n="3">提交核验</div>
+      </div>` : ''}
+    ${signupStep===3 ? `
+      <div class="card">
+        <div class="banner o">3 / 3 · 微信 / QQ 至少一项</div>
+        <div class="label">微信号</div><div class="field on">wxid_star2026</div>
+        <div class="label">QQ 号</div><div class="field">1088123456</div>
+        <div style="font-size:13px;margin-bottom:10px;">☑ 我已阅读并同意《赛事规程》《隐私政策》</div>
+        <div class="btn btn-fill" data-act="signupSubmit">提交报名</div>
+      </div>` : ''}`;
+}
+
+function V_draw(){
+  return `
+    <div class="card">
+      <div class="h2">抽签执行四步</div>
+      <div style="font-size:13px;line-height:1.9;">① 锁定候选池　② 公示随机种子<br>③ 抽取正选名单　④ 结果推送与公示</div>
+    </div>
+    <div class="card line">
+      <div class="h3" style="margin-bottom:8px;">抽签结果页（示例）</div>
+      <div class="row"><span class="k">候选池人数</span><span class="v">${S.draw.pool}</span></div>
+      <div class="row"><span class="k">正选名额</span><span class="v">${S.draw.admit}</span></div>
+      <div class="row"><span class="k">随机种子</span><span class="v">${S.draw.seed}</span></div>
+      <div class="row"><span class="k">我的结果</span><span class="v orange">${S.draw.myResult}</span></div>
+    </div>
+    <div class="card amber"><div class="h4" style="color:var(--amber-ink)">不设赛前候补顺位</div><div class="sub" style="margin-top:6px;">空缺统一由现场扫码补位报名产生。</div></div>
+    <div class="btn btn-fill" data-act="draw">查看我的抽签结果</div>`;
+}
+
+function V_entry(){
+  if(S.me.entryConfirmed){
+    return `<div class="card center">
+      <div class="big-check">✓</div><div class="h2" style="margin-top:8px;">已进入开赛名单</div>
+      <div class="sub">入场确认完成 · 距离场馆 ${S.me.entryDistance} km</div>
+      <div class="divider"></div>
+      <div class="row"><span class="k">姓名</span><span class="v">${maskName(S.me.name)}</span></div>
+      <div class="row"><span class="k">证件后四位</span><span class="v">${S.me.idNo.slice(-4)}</span></div>
+      <div class="row"><span class="k">级别</span><span class="v">一级签到 · 整场一次</span></div>
+      <div class="btn" data-act="entryReplay">重新演示入场确认流程</div>
+    </div>`;
+  }
+  const r = S.config.radius;
+  return `
+    <div class="card">
+      <div class="h2">入场确认参赛</div><div class="sub" style="margin-bottom:10px;">场馆入口 · ${S.config.entryWindow}</div>
+      <div class="banner">确认你已到场并愿意参赛，未确认视为缺席、名额释放到补位池。</div>
+      <div class="row"><span class="k">允许操作半径</span><span class="v">${r} km</span></div>
+      <div class="row"><span class="k">我的定位</span><span class="v ${entryLoc?'':'orange'}">${entryLoc ? entryLoc.d+' km ✓ 在范围内' : '未读取'}</span></div>
+      <div class="btn" data-act="entryLocate">读取定位（模拟）</div>
+      <div class="btn ${entryLoc?'btn-fill':'btn-dis'}" data-act="entryConfirm">确认参赛</div>
+    </div>
+    <div class="card tint"><div class="h4">真实实现提示</div><div class="sub" style="margin-top:6px;">应调用 wx.getLocation 与场馆坐标算距离，≤ ${r} km 才允许确认。</div></div>`;
+}
+
+function V_walkin(){
+  const w = S.walkin;
+  const st = {idle:'未提交',submitted:'已提交',waiting:'等待抽取',admitted:'已录取',not_admitted:'未录取'}[w.myStatus];
+  return `
+    <div class="card">
+      <div class="banner o">补位开放中 · 剩余 <b>${Math.floor(w.remainSec/60)}:${pad(w.remainSec%60)}</b></div>
+      <div class="row"><span class="k">空缺名额</span><span class="v">${w.vacancy}</span></div>
+      <div class="row"><span class="k">已提交补位</span><span class="v">${w.submitted}</span></div>
+      <div class="row"><span class="k">定位状态</span><span class="v">0.3 km ✓</span></div>
+      <div class="row"><span class="k">我的状态</span><span class="v orange">${st}</span></div>
+      <div class="divider"></div>
+      <div class="sub" style="margin-bottom:8px;">提交人数超过空缺时，报名截止后<b style="color:var(--amber-ink)">现场公开抽取</b>。</div>
+      <div class="btn btn-fill" data-act="walkinSubmit">${w.myStatus==='idle'?'提交补位报名':'查看补位结果'}</div>
+    </div>`;
+}
+
+function V_walkinResult(){
+  const w=S.walkin;
+  if(w.myStatus==='waiting') return `
+    <div class="card center">
+      <div class="banner o">补位报名已截止</div>
+      <div class="label">我的补位编号</div><div class="big-num">${w.myNo}</div>
+      <div class="row" style="margin-top:8px;"><span class="k">空缺 / 报名</span><span class="v">${w.vacancy} / ${w.submitted}</span></div>
+      <div class="row"><span class="k">抽取方式</span><span class="v">现场摇号种子</span></div>
+      <div class="divider"></div>
+      <div class="sub">结果将大屏公示并推送到本页，请留在现场等候。（可到「运营后台 → 补位抽取」执行）</div>
+    </div>`;
+  if(w.myStatus==='admitted') return `
+    <div class="card center">
+      <div class="big-check">✓</div><div class="h2" style="margin-top:8px;">补位成功</div>
+      <div class="divider"></div>
+      <div class="row"><span class="k">补位编号</span><span class="v">${w.myNo}</span></div>
+      <div class="row"><span class="k">抽取种子</span><span class="v">${w.seed||'现场摇号'}</span></div>
+      <div class="row"><span class="k">入场确认</span><span class="v orange">限 10 分钟</span></div>
+      <div class="btn btn-fill" data-act="alert" data-msg="入场确认完成（模拟）">立即入场确认</div>
+    </div>`;
+  return `<div class="card center"><div class="h2">已提交</div><div class="sub" style="margin-top:6px;">补位编号 ${w.myNo||'—'}</div></div>`;
+}
+
+function V_table(){
+  const me=S.me;
+  const t=S.tables.find(x=>x.no===me.tableNo);
+  const opp=t.players.filter(p=>p.name!==me.name);
+  const arrived=t.players.filter(p=>p.present).length;
+  return `
+    <div class="card center">
+      <div class="sub">第 ${S.round.current} 轮 · 请前往</div>
+      <div class="table-no">${t.no}</div>
+      <div class="sub">${t.zone} · ${t.seatDesc} · 座位 ${me.seat}</div>
+      <div class="divider"></div>
+      <div class="row"><span class="k">开局倒计时</span><span class="v orange">03:12</span></div>
+      <div class="row"><span class="k">同桌对手</span><span class="v">${opp.length} 人</span></div>
+      <div class="row"><span class="k">当前积分</span><span class="v">${me.points} 分 · 第 ${me.rank} 名</span></div>
+      <div class="row"><span class="k">到桌情况</span><span class="v">${arrived} / ${t.players.length} 已到</span></div>
+      <div class="btn btn-fill" data-act="checkin">${me.tableCheckedIn?'已签到 ✓':'扫桌码到桌签到'}</div>
+    </div>
+    <div class="card"><div class="h4">同桌对手</div>
+      ${opp.map(p=>`<div class="li"><span>${p.name}（座位 ${p.seat}）</span><span class="tag ${p.present?'g':'o'}">${p.present?'已到':'未到'}</span></div>`).join('')}
+    </div>
+    <div class="card tint"><div class="h4">到桌签到说明</div><div class="sub" style="margin-top:6px;">第二级签到：每轮都需重做，到齐即开局；扫码失败可由裁判代录。</div></div>`;
+}
+
+function V_record(){
+  const adv=S.config.advanceCount;
+  const lb=S.leaderboard.map((x,i)=>({...x,rank:i+1,isMe:x.name===S.me.name}));
+  return `
+    <div class="card">
+      <div class="row" style="padding-top:0;"><span class="h3">实时积分榜</span><span class="tag">每桌提交即刷新</span></div>
+      ${lb.map(x=>`<div class="rank-row ${x.isMe?'me':''}"><div class="rk ${x.rank<=adv?'adv':''}">${x.rank}</div><div style="flex:1;">${x.name}${x.isMe?'（我）':''}</div><div class="pts">${x.points} 分</div></div>`).join('')}
+      <div class="divider"></div><div class="sub">晋级线：前 ${adv} 名（绿色为晋级区）</div>
+    </div>
+    <div class="card">
+      <div class="h3" style="margin-bottom:8px;">我的历轮战绩</div>
+      <div class="row"><span class="k">当前积分</span><span class="v">${S.me.points} 分</span></div>
+      ${S.myRounds.map(r=>`<div class="li"><span>第 ${r.round} 轮 · ${r.table} 座位 ${r.seat}</span><span class="tag">第 ${r.rank} 名 +${r.points}</span></div>`).join('')}
+    </div>`;
+}
+
+function V_refTables(){
+  return `
+    <div class="card"><div class="h3">${S.referee.name} 裁判 · 名下桌台</div><div class="sub" style="margin-top:4px;">第 ${S.round.current} 轮 · 到桌人数实时刷新</div></div>
+    ${S.tables.map(t=>{
+      const a=t.players.filter(p=>p.present).length;
+      return `<div class="li" data-act="openTable" data-no="${t.no}"><div><div style="font-family:Consolas,monospace;color:var(--blue);font-weight:700;">${t.no}　${t.zone}</div><div class="sub">${t.seatDesc}</div></div><span class="tag ${a===t.players.length?'g':'o'}">${a} / ${t.players.length} 到桌</span></div>`;
+    }).join('')}
+    <div class="card tint"><div class="h4">操作说明</div><div class="sub" style="margin-top:6px;">点桌台进入核验；扫码失败可代录到桌；到齐后开始比赛并录分。</div></div>`;
+}
+
+function V_refCheckin(){
+  const t=S.tables.find(x=>x.no===currentTable);
+  const a=t.players.filter(p=>p.present).length;
+  return `
+    <div class="banner o">${a} / ${t.players.length} 已到桌</div>
+    ${t.players.map(p=>`<div class="li"><div><div>${p.name}（座位 ${p.seat}）</div><div class="sub">${p.present?'已扫码':''}</div></div>${p.present?'<span class="tag g">已到</span>':'<span class="tag o" data-act="markPresent" data-name="'+p.name+'">代录到桌</span>'}</div>`).join('')}
+    <div class="btn btn-fill" data-act="start">到齐，开始比赛</div>
+    <div class="btn btn-warn" data-act="alert" data-msg="异常已上报（模拟）">标记缺席 / 上报异常</div>
+    <div class="card tint" style="margin-top:12px;"><div class="h4">代录说明</div><div class="sub" style="margin-top:6px;">人在桌旁但扫码失败时点「代录到桌」，仅限名下桌台、无需定位。</div></div>`;
+}
+
+function V_refScore(){
+  const t=S.tables.find(x=>x.no===currentTable);
+  if(scoreStep==='confirm'){
+    return `
+      <div class="banner o">请与选手共同核对后提交</div>
+      ${scoreConfirm.map(x=>`<div class="row"><span class="k">第 ${x.rank} 名 · ${x.name}</span><span class="v">+${x.points}</span></div>`).join('')}
+      <div class="divider"></div>
+      <div class="btn" data-act="scoreBack">返回修改</div>
+      <div class="btn btn-fill" data-act="scoreConfirm">确认提交</div>
+      <div class="sub center" style="margin-top:8px;">提交后 ${S.config.scoreFixMin} 分钟内可修正</div>`;
+  }
+  if(scoreStep==='done'){
+    return `
+      <div class="card center">
+        <div class="big-check">✓</div><div class="h2" style="margin-top:8px;">成绩已提交</div>
+        <div class="sub">名次与积分已同步选手端</div>
+        <div class="divider"></div>
+        <div class="row"><span class="k">桌台</span><span class="v">${currentTable}</span></div>
+        ${scoreConfirm.map(x=>`<div class="row"><span class="k">第 ${x.rank} 名</span><span class="v">${x.name} +${x.points}</span></div>`).join('')}
+        <div class="sub" style="margin-top:8px;">提交后 ${S.config.scoreFixMin} 分钟内可修正。</div>
+      </div>`;
+  }
+  const taken=[1,2,3,4].map(n=>Object.values(scoreRanking).includes(n));
+  return `
+    <div class="banner">点选选手 → 指定名次（1 - 4）</div>
+    ${t.players.map(p=>`<div class="li ${scoreSelected===p.name?'sel':''}" data-act="selectPlayer" data-name="${p.name}"><span>${p.name}（座位 ${p.seat}）</span><span class="n">${scoreRanking[p.name]||'待选'}</span></div>`).join('')}
+    <div class="label">名次键位</div>
+    <div class="kbd">${[1,2,3,4].map(n=>`<div class="key ${taken[n-1]?'on':''}" data-act="assignRank" data-rank="${n}">${n}</div>`).join('')}</div>
+    <div class="btn btn-fill" data-act="scoreSubmit">提交（${t.players.length} 人）</div>
+    <div class="sub center" style="margin-top:8px;">零键盘：名次唯一且连续，未填满不可提交</div>`;
+}
+
+function V_admin(){
+  const head = `<div class="tabs">
+    <div class="tab ${adminTab==='dispatch'?'on':''}" data-act="adminTab" data-tab="dispatch">现场调度</div>
+    <div class="tab ${adminTab==='config'?'on':''}" data-act="adminTab" data-tab="config">赛制</div>
+    <div class="tab ${adminTab==='list'?'on':''}" data-act="adminTab" data-tab="list">名单</div>
+    <div class="tab ${adminTab==='walkin'?'on':''}" data-act="adminTab" data-tab="walkin">补位</div>
+    <div class="tab ${adminTab==='logs'?'on':''}" data-act="adminTab" data-tab="logs">日志</div>
+  </div>`;
+  if(adminTab==='config'){
+    const c=S.config;
+    return head+`<div class="card">
+      <div class="row"><span class="k">报名上限</span><span class="v">${c.regLimit}</span></div>
+      <div class="row"><span class="k">录取名额</span><span class="v">${c.admitCount}</span></div>
+      <div class="row"><span class="k">每桌人数 / 轮次</span><span class="v">${c.perTable} / ${c.rounds}</span></div>
+      <div class="row"><span class="k">名次积分</span><span class="v">${c.points.join(' / ')}</span></div>
+      <div class="row"><span class="k">晋级人数</span><span class="v">前 ${c.advanceCount} 名</span></div>
+      <div class="row"><span class="k">允许操作半径</span><span class="v">${c.radius} km</span></div>
+    </div>`;
+  }
+  if(adminTab==='list'){
+    return head+`<div class="card">
+      ${S.registrants.map(r=>`<div class="li"><div><div>${maskName(r.name)}　${r.regNo}</div><div class="sub">${r.source} · ${r.distance}${r.walkinNo?' · '+r.walkinNo:''}</div></div><span class="tag ${r.status==='已拦截'?'o':'g'}">${r.status}</span></div>`).join('')}
+    </div>`;
+  }
+  if(adminTab==='walkin'){
+    const w=S.walkin;
+    return head+`<div class="card">
+      <div class="row"><span class="k">空缺名额</span><span class="v orange">${w.vacancy}</span></div>
+      <div class="row"><span class="k">补位报名人数</span><span class="v">${w.submitted}</span></div>
+      <div class="row"><span class="k">判定</span><span class="v orange">${w.submitted>w.vacancy?'超额 → 现场抽取':'未超额 → 全部录取'}</span></div>
+      <div class="row"><span class="k">抽取种子</span><span class="v">${w.seed||'待录入现场摇号'}</span></div>
+      <div class="row"><span class="k">我的补位编号</span><span class="v">${w.myNo||'—'}</span></div>
+      <div class="btn btn-fill" data-act="drawWalkin">${w.drawDone?'已抽取（重新演示）':'录入摇号种子并执行抽取'}</div>
+    </div>
+    <div class="card amber"><div class="h4" style="color:var(--amber-ink)">现场抽取同样可验证</div><div class="sub" style="margin-top:6px;">沿用赛前算法：现场摇号产生种子，结果公示、可复算。</div></div>`;
+  }
+  if(adminTab==='logs'){
+    return head+`<div class="card">
+      ${S.logs.length===0?'<div class="sub center" style="padding:16px 0;">暂无操作记录</div>':S.logs.map(l=>`<div style="padding:9px 0;border-bottom:1px solid #EEF3FC;"><div class="row" style="border:none;padding:0;"><span class="tag">${l.action}</span><span class="sub">${l.time}</span></div><div class="sub" style="margin-top:4px;">${l.detail}</div></div>`).join('')}
+    </div>`;
+  }
+  // dispatch
+  return head+`<div class="stat-grid">
+    <div class="stat"><div class="lab">已入场确认</div><div class="val">${S.entry.self+S.entry.manual}</div></div>
+    <div class="stat o"><div class="lab">其中补录</div><div class="val">${S.entry.manual}</div></div>
+    <div class="stat o"><div class="lab">空缺名额</div><div class="val">${S.entry.absent}</div></div>
+    <div class="stat"><div class="lab">补位报名</div><div class="val">${S.walkin.submitted}</div></div>
+  </div>
+  <div class="card"><div class="h3" style="margin-bottom:8px;">桌台到桌进度（第 ${S.round.current} 轮）</div>
+    ${S.tables.map(t=>{const a=t.players.filter(p=>p.present).length;return `<div class="row"><span>${t.no} · ${t.zone}</span><span class="v">${a} / ${t.players.length}</span></div>`;}).join('')}
+  </div>`;
+}
+
+const VIEWS={home:V_home,rules:V_rules,signup:V_signup,draw:V_draw,entry:V_entry,walkin:V_walkin,'walkin-result':V_walkinResult,table:V_table,record:V_record,'ref-tables':V_refTables,'ref-checkin':V_refCheckin,'ref-score':V_refScore,admin:V_admin};
+
+function render(){
+  document.getElementById('title').textContent = TITLES[view] || '';
+  document.getElementById('screen').innerHTML = VIEWS[view]();
+}
+
+/* ===================== 动作 ===================== */
+const A = {
+  go(d){ view = d.view || 'home'; render(); },
+  role(d){ role = d.role; view='home'; render(); },
+  alert(d){ alert(d.msg || ''); },
+  signupStep(d){ signupStep = +d.n; render(); },
+  signupSubmit(){ S.me.status='verified'; log('报名提交','三要素验证通过，报名编号 '+S.me.regNo); signupDone=true; render(); },
+  draw(){ if(S.me.status==='verified'){ S.me.status='selected'; log('抽签',S.me.name+' 已中签'); } render(); },
+  entryLocate(){ entryLoc={d:0.3}; render(); },
+  entryConfirm(){
+    if(!entryLoc) return;
+    if(entryLoc.d > S.config.radius){ alert('距离场馆 '+entryLoc.d+' km，超出 '+S.config.radius+' km'); return; }
+    S.me.entryConfirmed=true; S.me.entryDistance=String(entryLoc.d); S.me.status='entry';
+    S.entry.self++; S.entry.absent--;
+    log('入场确认', S.me.name+' 扫码确认参赛，距离 '+entryLoc.d+' km');
+    entryLoc=null; render();
+  },
+  entryReplay(){ S.me.entryConfirmed=false; S.me.entryDistance=''; entryLoc=null; log('撤销入场确认','重新演示入场确认'); render(); },
+  walkinSubmit(){
+    const w=S.walkin;
+    if(w.myStatus!=='idle'){ view='walkin-result'; render(); return; }
+    w.submitted++; w.myNo='B-'+pad(w.submitted);
+    w.myStatus = w.submitted<=w.vacancy ? 'admitted' : 'waiting';
+    log('补位报名','补位提交 '+w.myNo+(w.myStatus==='admitted'?'，未超额直接录取':'，已超额进入抽取等待'));
+    view='walkin-result'; render();
+  },
+  checkin(){
+    const t=S.tables.find(x=>x.no===S.me.tableNo);
+    const p=t.players.find(x=>x.name===S.me.name); if(p) p.present=true;
+    S.me.tableCheckedIn=true; log('到桌签到',S.me.name+' 在 '+S.me.tableNo+' 签到入座'); render();
+  },
+  openTable(d){ currentTable=d.no; scoreStep='select'; scoreSelected=''; scoreRanking={}; scoreConfirm=[]; view='ref-checkin'; render(); },
+  markPresent(d){
+    const t=S.tables.find(x=>x.no===currentTable); const p=t.players.find(x=>x.name===d.name); if(p) p.present=true;
+    log('到桌代录', currentTable+' 裁判代录 '+d.name+' 到桌'); render();
+  },
+  start(){
+    const t=S.tables.find(x=>x.no===currentTable); const a=t.players.filter(p=>p.present).length;
+    if(a < t.players.length){ alert('尚未到齐（'+a+'/'+t.players.length+'）'); return; }
+    scoreStep='select'; scoreSelected=''; scoreRanking={}; scoreConfirm=[]; view='ref-score'; render();
+  },
+  selectPlayer(d){ scoreSelected = d.name; render(); },
+  assignRank(d){
+    const rank=+d.rank;
+    if(!scoreSelected){ alert('请先点选选手'); return; }
+    const next={};
+    for(const name in scoreRanking){ if(name===scoreSelected) continue; if(scoreRanking[name]===rank) continue; next[name]=scoreRanking[name]; }
+    next[scoreSelected]=rank; scoreRanking=next; scoreSelected=''; render();
+  },
+  scoreSubmit(){
+    const t=S.tables.find(x=>x.no===currentTable);
+    if(Object.keys(scoreRanking).length !== t.players.length){ alert('名次未填满'); return; }
+    scoreConfirm = t.players.map(p=>({name:p.name, rank:scoreRanking[p.name], points:S.config.points[scoreRanking[p.name]-1]}));
+    scoreStep='confirm'; render();
+  },
+  scoreBack(){ scoreStep='select'; render(); },
+  scoreConfirm(){
+    const t=S.tables.find(x=>x.no===currentTable);
+    scoreConfirm.forEach(r=>{
+      const pts=r.points;
+      const lb=S.leaderboard.find(x=>x.name===r.name); if(lb) lb.points+=pts;
+      const p=t.players.find(x=>x.name===r.name); if(p) p.rank=r.rank;
+      if(r.name===S.me.name){ S.me.points+=pts; S.myRounds.push({round:S.round.current, table:currentTable, seat:S.me.seat, rank:r.rank, points:pts}); }
+    });
+    t.scored=true;
+    S.leaderboard.sort((a,b)=>b.points-a.points);
+    log('计分提交', currentTable+' 名次录入完成，同步选手端');
+    scoreStep='done'; render();
+  },
+  adminTab(d){ adminTab=d.tab; render(); },
+  drawWalkin(){ const w=S.walkin; w.drawDone=true; w.seed='8-2-5'; w.myStatus='admitted'; log('补位抽取','现场摇号种子「8-2-5」抽取完成，录取 '+w.vacancy+' 人'); render(); },
+  reset(){
+    if(confirm('恢复初始快照（第 2 轮进行中）？')){
+      location.reload();
+    }
+  }
+};
+
+function handleClick(e){
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const d = el.dataset;
+  if(A[d.act]) A[d.act](d);
+}
+
+/* ===================== 启动 ===================== */
+// 首页底部始终放一个重置按钮 + 角色切换
+const ORIG_VHOME = V_home;
+V_home = function(){
+  return `<div class="roles">
+    <div class="role ${role==='player'?'on':''}" data-act="role" data-role="player">选手端</div>
+    <div class="role ${role==='referee'?'on':''}" data-act="role" data-role="referee">裁判端</div>
+    <div class="role ${role==='admin'?'on':''}" data-act="role" data-role="admin">运营后台</div>
+  </div>` + ORIG_VHOME() + `<div class="btn btn-sm" data-act="reset">重置演示数据</div>`;
+};
+VIEWS.home = V_home; // 修复：让 VIEWS 使用带「角色切换」的新首页（否则只有选手端）
+
+render();
+</script>
+</body>
+</html>

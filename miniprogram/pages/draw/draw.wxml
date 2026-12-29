@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="card">
+    <view class="h2">抽签执行四步</view>
+    <view class="step-item">
+      <view class="step-no">①</view>
+      <view class="step-body"><view class="h4">锁定候选池</view><view class="sub">报名截止后冻结名单并生成编号，变更留痕。</view></view>
+    </view>
+    <view class="step-item">
+      <view class="step-no">②</view>
+      <view class="step-body"><view class="h4">公示随机种子</view><view class="sub">种子取公开可验证来源 + 赛事编号，规则提前公布。</view></view>
+    </view>
+    <view class="step-item">
+      <view class="step-no">③</view>
+      <view class="step-body"><view class="h4">抽取正选名单</view><view class="sub">同种子必得同结果，可公开复算校验。</view></view>
+    </view>
+    <view class="step-item">
+      <view class="step-no">④</view>
+      <view class="step-body"><view class="h4">结果推送与公示</view><view class="sub">向全部报名者推送；未中签者告知可现场补位。</view></view>
+    </view>
+  </view>
+
+  <view class="card line">
+    <view class="h3" style="margin-bottom: 12rpx;">抽签结果页（示例）</view>
+    <view class="row"><text class="k">候选池人数</text><text class="v">{{draw.pool}}</text></view>
+    <view class="row"><text class="k">正选名额</text><text class="v">{{draw.admit}}</text></view>
+    <view class="row"><text class="k">随机种子</text><text class="v">{{draw.seed}}</text></view>
+    <view class="row"><text class="k">执行时间</text><text class="v">{{draw.time}}</text></view>
+    <view class="row"><text class="k">我的结果</text><text class="v orange">{{myResult}}</text></view>
+  </view>
+
+  <view class="card amber">
+    <view class="h4" style="color:#B36B00;">不设赛前候补顺位</view>
+    <view class="sub" style="margin-top:8rpx;">正选未到场产生的空缺，不按赛前顺位递补，统一由现场扫码补位报名产生。</view>
+  </view>
+
+  <view class="btn btn-fill" bindtap="checkResult">查看我的抽签结果</view>
+</view>

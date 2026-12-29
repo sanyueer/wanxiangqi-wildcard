@@ -1,0 +1,10 @@
+.rank-row { display: flex; align-items: center; padding: 18rpx 0; border-bottom: 2rpx solid #EEF3FC; font-size: 28rpx; }
+.rank-row:last-child { border-bottom: none; }
+.rank-row.me { background: #E6F0FF; margin: 0 -28rpx; padding-left: 28rpx; padding-right: 28rpx; }
+.rk {
+  width: 48rpx; height: 48rpx; border-radius: 50%;
+  text-align: center; line-height: 48rpx;
+  font-family: Consolas, Menlo, monospace; color: #7A8699; margin-right: 16rpx;
+}
+.rk.adv { background: #E8F6EE; color: #1B7F4B; font-weight: 700; }
+.pts { font-family: Consolas, Menlo, monospace; color: #0052CC; font-weight: 700; }

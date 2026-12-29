@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="card">
+    <view class="h3">{{referee.name}} 裁判 · 名下桌台</view>
+    <view class="sub" style="margin-top:8rpx;">第 2 轮 · 到桌人数实时刷新</view>
+  </view>
+
+  <view class="li" wx:for="{{tables}}" wx:key="no" bindtap="goTable" data-no="{{item.no}}">
+    <view>
+      <view class="tbl-no">{{item.no}}　{{item.zone}}</view>
+      <view class="sub">{{item.seatDesc}}</view>
+    </view>
+    <view class="flex-1 center">
+      <text class="tag {{item.arrived===item.total?'g':'o'}}">{{item.arrived}} / {{item.total}} 到桌</text>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="card tint">
+    <view class="h4">操作说明</view>
+    <view class="sub" style="margin-top:8rpx;">点击桌台进入「到桌核验」：人已在桌旁但扫码失败时，可代录到桌（无需定位）；到齐后可开始比赛并进入录分。</view>
+  </view>
+</view>

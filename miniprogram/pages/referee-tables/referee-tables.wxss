@@ -1,0 +1,2 @@
+.tbl-no { font-family: Consolas, Menlo, monospace; color: #0052CC; font-weight: 700; font-size: 30rpx; }
+.arrow { color: #B6BFCC; font-size: 36rpx; }

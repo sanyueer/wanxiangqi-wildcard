@@ -1,0 +1,29 @@
+<view class="page">
+  <!-- 积分榜 -->
+  <view class="card">
+    <view class="row-between" style="margin-bottom:12rpx;">
+      <view class="h3">实时积分榜</view>
+      <view class="tag">每桌提交即刷新</view>
+    </view>
+    <view class="rank-row {{item.isMe?'me':''}}" wx:for="{{leaderboard}}" wx:key="name">
+      <view class="rk {{item.rank<=advanceCount?'adv':''}}">{{item.rank}}</view>
+      <view class="flex-1">{{item.name}}{{item.isMe?'（我）':''}}</view>
+      <view class="pts">{{item.points}} 分</view>
+    </view>
+    <view class="divider"></view>
+    <view class="sub">晋级线：前 {{advanceCount}} 名；绿色标记为晋级区</view>
+  </view>
+
+  <!-- 我的历轮战绩 -->
+  <view class="card">
+    <view class="h3" style="margin-bottom:12rpx;">我的历轮战绩</view>
+    <view class="row"><text class="k">当前积分</text><text class="v">{{me.points}} 分</text></view>
+    <view class="row"><text class="k">当前排名</text><text class="v">第 {{me.rank}} 名</text></view>
+    <view class="divider"></view>
+    <view class="sub" wx:if="{{myRounds.length===0}}">暂无成绩记录</view>
+    <view class="li" wx:for="{{myRounds}}" wx:key="round">
+      <text>第 {{item.round}} 轮 · {{item.table}} 座位 {{item.seat}}</text>
+      <text class="tag">第 {{item.rank}} 名 +{{item.points}}</text>
+    </view>
+  </view>
+</view>

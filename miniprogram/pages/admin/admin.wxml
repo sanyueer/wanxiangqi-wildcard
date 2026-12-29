@@ -1,0 +1,90 @@
+<view class="page">
+  <!-- 顶部 tab -->
+  <view class="tabs">
+    <view class="tab {{tab==='dispatch'?'on':''}}" data-tab="dispatch" bindtap="switchTab">现场调度</view>
+    <view class="tab {{tab==='config'?'on':''}}" data-tab="config" bindtap="switchTab">赛制配置</view>
+    <view class="tab {{tab==='list'?'on':''}}" data-tab="list" bindtap="switchTab">名单</view>
+    <view class="tab {{tab==='walkin'?'on':''}}" data-tab="walkin" bindtap="switchTab">补位抽取</view>
+    <view class="tab {{tab==='logs'?'on':''}}" data-tab="logs" bindtap="switchTab">日志</view>
+  </view>
+
+  <!-- 现场调度 -->
+  <block wx:if="{{tab==='dispatch'}}">
+    <view class="stat-grid">
+      <view class="stat"><view class="lab">已入场确认</view><view class="val">{{stats.entry}}</view></view>
+      <view class="stat o"><view class="lab">其中补录</view><view class="val">{{stats.manual}}</view></view>
+      <view class="stat o"><view class="lab">空缺名额</view><view class="val">{{stats.absent}}</view></view>
+      <view class="stat"><view class="lab">补位报名</view><view class="val">{{stats.walkin}}</view></view>
+    </view>
+    <view class="card">
+      <view class="h3" style="margin-bottom:12rpx;">桌台到桌进度（第 2 轮）</view>
+      <view class="row" wx:for="{{tables}}" wx:key="no">
+        <text>{{item.no}} · {{item.zone}}</text>
+        <text class="v">{{item.arrived}} / {{item.total}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 赛制配置 -->
+  <block wx:elif="{{tab==='config'}}">
+    <view class="card">
+      <view class="h3" style="margin-bottom:12rpx;">赛制配置</view>
+      <view class="row"><text class="k">报名上限</text><text class="v">{{config.regLimit}}</text></view>
+      <view class="row"><text class="k">录取名额</text><text class="v">{{config.admitCount}}</text></view>
+      <view class="row"><text class="k">每桌人数 / 轮次</text><text class="v">{{config.perTable}} / {{config.rounds}}</text></view>
+      <view class="row"><text class="k">名次积分</text><text class="v">{{config.points[0]}} / {{config.points[1]}} / {{config.points[2]}} / {{config.points[3]}}</text></view>
+      <view class="row"><text class="k">晋级人数</text><text class="v">前 {{config.advanceCount}} 名</text></view>
+      <view class="row"><text class="k">允许操作半径</text><text class="v">{{config.radius}} km</text></view>
+      <view class="row"><text class="k">补位窗口 / 确认时限</text><text class="v">{{config.walkinWindowMin}} / {{config.walkinConfirmMin}} 分钟</text></view>
+      <view class="row"><text class="k">录分修正时限</text><text class="v">{{config.scoreFixMin}} 分钟</text></view>
+    </view>
+  </block>
+
+  <!-- 名单 -->
+  <block wx:elif="{{tab==='list'}}">
+    <view class="card">
+      <view class="h3" style="margin-bottom:12rpx;">报名 / 补位名单（脱敏）</view>
+      <view class="li" wx:for="{{registrants}}" wx:key="regNo">
+        <view>
+          <view>{{item.name}}　{{item.regNo}}</view>
+          <view class="sub">{{item.source}} · {{item.distance}}{{item.walkinNo ? ' · ' + item.walkinNo : ''}}</view>
+        </view>
+        <text class="tag {{item.status==='已拦截'?'o':'g'}}">{{item.status}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 补位抽取 -->
+  <block wx:elif="{{tab==='walkin'}}">
+    <view class="card">
+      <view class="h3" style="margin-bottom:12rpx;">补位池与抽取</view>
+      <view class="row"><text class="k">空缺名额</text><text class="v orange">{{walkin.vacancy}}</text></view>
+      <view class="row"><text class="k">补位报名人数</text><text class="v">{{walkin.submitted}}</text></view>
+      <view class="row"><text class="k">判定</text><text class="v orange">{{walkin.submitted > walkin.vacancy ? '超额 → 现场抽取' : '未超额 → 全部录取'}}</text></view>
+      <view class="row"><text class="k">抽取种子</text><text class="v">{{walkin.seed || '待录入现场摇号'}}</text></view>
+      <view class="row"><text class="k">我的补位编号</text><text class="v">{{walkin.myNo || '—'}}</text></view>
+      <view class="btn btn-fill" bindtap="runDraw">{{walkin.drawDone ? '已抽取（重新演示）' : '录入摇号种子并执行抽取'}}</view>
+    </view>
+    <view class="card amber">
+      <view class="h4" style="color:#B36B00;">现场抽取同样可验证</view>
+      <view class="sub" style="margin-top:8rpx;">沿用赛前抽签算法：现场摇号产生种子，补位池名单哈希锁定后执行，结果公示、全员推送、可复算校验。</view>
+    </view>
+  </block>
+
+  <!-- 日志 -->
+  <block wx:else>
+    <view class="card">
+      <view class="h3" style="margin-bottom:12rpx;">操作日志（留痕）</view>
+      <view class="sub center" wx:if="{{logs.length===0}}" style="padding:16rpx 0;">暂无操作记录</view>
+      <view class="log-item" wx:for="{{logs}}" wx:key="index">
+        <view class="row-between">
+          <text class="tag">{{item.action}}</text>
+          <text class="sub">{{item.time}}</text>
+        </view>
+        <view class="sub" style="margin-top:6rpx;">{{item.detail}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="btn btn-sm" bindtap="reset">重置演示数据</view>
+</view>

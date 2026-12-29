@@ -1,0 +1,6 @@
+/* 补位页专属样式 */
+.big-check {
+  width: 96rpx; height: 96rpx; margin: 0 auto;
+  border-radius: 50%; background: #0052CC; color: #FFFFFF;
+  font-size: 60rpx; line-height: 96rpx; text-align: center;
+}

@@ -1,0 +1,36 @@
+<view class="page page-pad">
+  <!-- 已确认状态 -->
+  <block wx:if="{{confirmed}}">
+    <view class="card center">
+      <view class="big-check">✓</view>
+      <view class="h2" style="margin-top:12rpx;">已进入开赛名单</view>
+      <view class="sub">入场确认完成 · 距离场馆 {{entryDistance}} km</view>
+      <view class="divider"></view>
+      <view class="row"><text class="k">姓名</text><text class="v">{{name}}</text></view>
+      <view class="row"><text class="k">证件后四位</text><text class="v">{{idTail}}</text></view>
+      <view class="row"><text class="k">级别</text><text class="v">一级签到 · 整场一次</text></view>
+      <view class="btn" bindtap="replay">重新演示入场确认流程</view>
+    </view>
+  </block>
+
+  <!-- 未确认状态 -->
+  <block wx:else>
+    <view class="card">
+      <view class="h2">入场确认参赛</view>
+      <view class="sub" style="margin-bottom:16rpx;">场馆入口 · {{config.entryWindow}}</view>
+      <view class="banner">确认你已到达现场并愿意参赛，未确认视为缺席、名额释放到补位池。</view>
+      <view class="row"><text class="k">场馆坐标</text><text class="v">地图选点 / 经纬度</text></view>
+      <view class="row"><text class="k">允许操作半径</text><text class="v">{{config.radius}} km</text></view>
+      <view class="row">
+        <text class="k">我的定位</text>
+        <text class="v {{inRange?'':'orange'}}">{{loc ? loc.distanceKm + ' km ' + (inRange?'✓':'✕') : '未读取'}}</text>
+      </view>
+      <view class="btn" bindtap="locate">{{loc ? '重新定位' : '读取定位（模拟）'}}</view>
+      <view class="btn btn-fill {{!loc?'btn-dis':''}}" bindtap="confirm">确认参赛</view>
+    </view>
+    <view class="card tint">
+      <view class="h4">真实实现提示</view>
+      <view class="sub" style="margin-top:8rpx;">此处应调用 wx.getLocation 获取经纬度，与场馆坐标计算直线距离，≤ {{config.radius}} km 才允许确认；拒绝授权则引导重新授权或转工作人员补录。</view>
+    </view>
+  </block>
+</view>

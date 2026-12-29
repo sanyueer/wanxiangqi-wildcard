@@ -1,0 +1,56 @@
+<view class="page page-pad">
+  <!-- 报名页（未提交） -->
+  <block wx:if="{{statusClass==='idle'}}">
+    <view class="card">
+      <view class="banner o">补位开放中 · 剩余 <countdown seconds="{{walkin.remainSec}}" /></view>
+      <view class="row"><text class="k">空缺名额</text><text class="v">{{walkin.vacancy}}</text></view>
+      <view class="row"><text class="k">已提交补位</text><text class="v">{{walkin.submitted}}</text></view>
+      <view class="row"><text class="k">定位状态</text><text class="v">0.3 km ✓</text></view>
+      <view class="divider"></view>
+      <view class="sub" style="margin-bottom:8rpx;">提交人数超过空缺时，将在报名截止后<text style="color:#B36B00;">现场公开抽取</text>。</view>
+      <view class="btn btn-fill" bindtap="submit">提交补位报名</view>
+      <view class="btn" bindtap="viewRules">查看补位规则</view>
+    </view>
+    <view class="card amber">
+      <view class="h4" style="color:#B36B00;">补位报名规则</view>
+      <view class="sub" style="margin-top:8rpx;">未中签者与现场首次报名者均可扫码提交；须校验 5km 定位；已入场确认者、黑名单、重复提交一律拦截。</view>
+    </view>
+  </block>
+
+  <!-- 等待抽取 -->
+  <block wx:elif="{{statusClass==='waiting'}}">
+    <view class="card center">
+      <view class="banner o">补位报名已截止</view>
+      <view class="label" style="text-align:center;">我的补位编号</view>
+      <view class="big-num">{{walkin.myNo}}</view>
+      <view class="row" style="margin-top:12rpx;"><text class="k">空缺 / 报名</text><text class="v">{{walkin.vacancy}} / {{walkin.submitted}}</text></view>
+      <view class="row"><text class="k">抽取方式</text><text class="v">现场摇号种子</text></view>
+      <view class="divider"></view>
+      <view class="sub">抽取结果将在大屏公示并推送到本页，请留在现场等候。</view>
+    </view>
+  </block>
+
+  <!-- 补位成功 -->
+  <block wx:elif="{{statusClass==='admitted'}}">
+    <view class="card center">
+      <view class="big-check">✓</view>
+      <view class="h2" style="margin-top:12rpx;">补位成功</view>
+      <view class="divider"></view>
+      <view class="row"><text class="k">补位编号</text><text class="v">{{walkin.myNo}}</text></view>
+      <view class="row"><text class="k">抽取种子</text><text class="v">{{walkin.seed || '现场摇号'}}</text></view>
+      <view class="row"><text class="k">入场确认</text><text class="v orange">限 10 分钟</text></view>
+      <view class="btn btn-fill" bindtap="confirmEntry">立即入场确认</view>
+      <view class="sub" style="margin-top:12rpx;">超时未确认将顺延至下一轮补位抽取。</view>
+    </view>
+  </block>
+
+  <!-- 未录取 -->
+  <block wx:else>
+    <view class="card center">
+      <view class="h2">{{myStatusText}}</view>
+      <view class="sub" style="margin-top:8rpx;">补位编号 {{walkin.myNo || '—'}}</view>
+      <view class="divider"></view>
+      <view class="sub">未中者可留池等待第二轮抽取。</view>
+    </view>
+  </block>
+</view>

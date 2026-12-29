@@ -1,0 +1,8 @@
+.step-item { display: flex; gap: 16rpx; padding: 14rpx 0; border-bottom: 2rpx solid #EEF3FC; }
+.step-item:last-child { border-bottom: none; }
+.step-no {
+  flex: 0 0 auto; width: 44rpx; height: 44rpx; border-radius: 50%;
+  background: #E6F0FF; color: #0052CC; font-weight: 700;
+  font-size: 24rpx; line-height: 44rpx; text-align: center;
+}
+.step-body { flex: 1; }

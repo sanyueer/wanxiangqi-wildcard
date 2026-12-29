@@ -1,0 +1,10 @@
+.search-row { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
+.search-btn {
+  flex: 0 0 auto;
+  border: 2rpx solid #0052CC;
+  background: #0052CC; color: #FFFFFF;
+  font-size: 26rpx; padding: 0 28rpx;
+  border-radius: 12rpx; display: flex; align-items: center;
+}
+.reason-row { display: flex; flex-wrap: wrap; gap: 8rpx; margin-bottom: 16rpx; }
+.tag.on { background: #0052CC; color: #FFFFFF; }

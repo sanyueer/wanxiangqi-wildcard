@@ -1,0 +1,23 @@
+/* 报名页专属样式 */
+.code-row { display: flex; gap: 12rpx; align-items: flex-start; }
+.code-btn {
+  flex: 0 0 auto;
+  border: 2rpx solid #0052CC;
+  color: #0052CC;
+  font-size: 26rpx;
+  padding: 22rpx 16rpx;
+  border-radius: 12rpx;
+  white-space: nowrap;
+}
+.agree { display: flex; align-items: center; gap: 12rpx; font-size: 26rpx; color: #333333; margin-bottom: 20rpx; }
+.cb {
+  width: 32rpx; height: 32rpx; flex: 0 0 auto;
+  border: 2rpx solid #0052CC; border-radius: 6rpx;
+  color: #FFFFFF; font-size: 24rpx; line-height: 32rpx; text-align: center;
+}
+.cb.on { background: #0052CC; }
+.big-check {
+  width: 96rpx; height: 96rpx; margin: 0 auto;
+  border-radius: 50%; background: #0052CC; color: #FFFFFF;
+  font-size: 60rpx; line-height: 96rpx; text-align: center;
+}

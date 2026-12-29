@@ -1,0 +1,138 @@
+/* app.wxss —— 全局样式（设计系统）
+   概念：app.wxss 里写的样式对所有页面生效。
+   我们把方案里反复出现的颜色、卡片、按钮、标签抽成公共类，
+   各页面只需套类名，不用重复写样式，这就是"设计系统"的作用。
+
+   主题色（取自产品方案）：
+     蓝色主色 #0052CC  橙色强调 #FF9900  正文 #333333
+     浅蓝底 #E6F0FF    描边 #D6E4FF      次要文字 #7A8699
+     浅橙底 #FFF7EC    橙描边 #FFE0B2    橙色文字 #B36B00
+*/
+
+page {
+  background: #F4F6FA;
+  color: #333333;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.55;
+}
+
+/* ===== 布局 ===== */
+.page { padding: 24rpx 24rpx 48rpx; }
+.page-pad { padding: 32rpx; }
+.row-between { display: flex; justify-content: space-between; align-items: center; }
+.flex { display: flex; }
+.flex-1 { flex: 1; }
+.center { text-align: center; }
+
+/* ===== 标题层级 ===== */
+.eyebrow { font-size: 22rpx; letter-spacing: 3rpx; color: #0052CC; text-transform: uppercase; }
+.h1 { font-size: 46rpx; font-weight: 700; color: #0052CC; line-height: 1.25; }
+.h2 { font-size: 36rpx; font-weight: 700; color: #0052CC; margin-bottom: 8rpx; }
+.h3 { font-size: 30rpx; font-weight: 700; color: #333333; }
+.h4 { font-size: 28rpx; font-weight: 700; color: #0052CC; }
+.sub { font-size: 24rpx; color: #7A8699; }
+.muted { color: #7A8699; }
+.mono { font-family: Consolas, Menlo, "Courier New", monospace; color: #0052CC; }
+.orange { color: #FF9900; }
+.amber-ink { color: #B36B00; }
+.big-num { font-size: 72rpx; font-weight: 700; color: #0052CC; line-height: 1.1; font-family: Consolas, Menlo, monospace; }
+
+/* ===== 卡片 ===== */
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 14rpx rgba(0, 82, 204, 0.06);
+}
+.card.tint { background: #E6F0FF; }
+.card.amber { background: #FFF7EC; }
+.card.line { box-shadow: none; border: 2rpx solid #D6E4FF; }
+
+/* ===== 按钮（用 view 模拟，通过 hover-class 反馈按压） ===== */
+.btn {
+  display: block;
+  text-align: center;
+  font-size: 30rpx;
+  padding: 26rpx 0;
+  border-radius: 14rpx;
+  background: #FFFFFF;
+  color: #0052CC;
+  border: 2rpx solid #0052CC;
+  margin-top: 20rpx;
+  transition: opacity .15s;
+}
+.btn-fill { background: #0052CC; color: #FFFFFF; }
+.btn-warn { border-color: #FF9900; color: #B36B00; background: #FFF7EC; }
+.btn-dis { border-color: #DDE3EC; color: #B6BFCC; background: #FFFFFF; }
+.btn-hover { opacity: 0.72; }
+.btn-sm { padding: 18rpx 0; font-size: 26rpx; }
+
+/* ===== 标签 / 徽章 ===== */
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  background: #E6F0FF;
+  color: #0052CC;
+  margin-right: 8rpx;
+}
+.tag.o { background: #FFF7EC; color: #B36B00; }
+.tag.g { background: #E8F6EE; color: #1B7F4B; }
+.tag.gray { background: #F0F2F5; color: #7A8699; }
+
+/* ===== 键值行 / 信息行 ===== */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #EEF3FC;
+  font-size: 28rpx;
+}
+.row:last-child { border-bottom: none; }
+.row .k { color: #7A8699; }
+.row .v { color: #0052CC; font-family: Consolas, Menlo, monospace; }
+
+/* ===== 表单字段 ===== */
+.field {
+  border: 2rpx solid #D6E4FF;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 22rpx 20rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+  color: #333333;
+}
+.field.on { border-color: #0052CC; background: #E6F0FF; color: #0052CC; }
+.field.placeholder { color: #A8B2C1; }
+.label { font-size: 24rpx; color: #7A8699; margin: 8rpx 0 10rpx; }
+
+/* ===== 分隔线 ===== */
+.divider { height: 2rpx; background: #D6E4FF; margin: 24rpx 0; }
+
+/* ===== 步骤条 ===== */
+.steps { display: flex; margin-bottom: 24rpx; }
+.steps .step {
+  flex: 1; text-align: center; font-size: 24rpx; color: #7A8699;
+  padding: 16rpx 0; border-bottom: 4rpx solid #D6E4FF;
+}
+.steps .step.on { color: #0052CC; border-bottom-color: #0052CC; font-weight: 700; }
+
+/* ===== 弹窗提示条 ===== */
+.banner {
+  background: #E6F0FF; color: #0052CC;
+  border-radius: 12rpx; padding: 20rpx; font-size: 26rpx; margin-bottom: 20rpx;
+}
+.banner.o { background: #FFF7EC; color: #B36B00; }
+
+/* ===== 列表项 ===== */
+.li {
+  display: flex; justify-content: space-between; align-items: center;
+  border: 2rpx solid #D6E4FF; border-radius: 12rpx;
+  padding: 20rpx; margin-bottom: 14rpx; font-size: 28rpx; background: #FFFFFF;
+}
+.li.sel { border-color: #0052CC; background: #E6F0FF; }
+.li .n { font-family: Consolas, Menlo, monospace; color: #0052CC; font-weight: 700; }

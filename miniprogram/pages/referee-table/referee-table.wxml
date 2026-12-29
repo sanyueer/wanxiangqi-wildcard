@@ -1,0 +1,60 @@
+<view class="page page-pad" wx:if="{{table}}">
+  <!-- 到桌核验 -->
+  <block wx:if="{{step==='checkin'}}">
+    <view class="banner o">{{arrived}} / {{total}} 已到桌</view>
+    <view class="li" wx:for="{{table.players}}" wx:key="name">
+      <view>
+        <view>{{item.name}}（座位 {{item.seat}}）</view>
+        <view class="sub">{{item.present ? '已扫码' : ''}}</view>
+      </view>
+      <view wx:if="{{item.present}}" class="tag g">已到</view>
+      <view wx:else class="tag o" bindtap="markPresent" data-name="{{item.name}}">代录到桌</view>
+    </view>
+    <view class="btn btn-fill" bindtap="start">到齐，开始比赛</view>
+    <view class="btn btn-warn" bindtap="report">标记缺席 / 上报异常</view>
+  </block>
+
+  <!-- 点选名次 -->
+  <block wx:elif="{{step==='select'}}">
+    <view class="banner">点选选手 → 指定名次（1 - 4）</view>
+    <view class="li {{selected===item.name?'sel':''}}" wx:for="{{view}}" wx:key="name" bindtap="select" data-name="{{item.name}}">
+      <text>{{item.name}}（座位 {{item.seat}}）</text>
+      <text class="n">{{item.rank || '待选'}}</text>
+    </view>
+    <view class="label">名次键位</view>
+    <view class="kbd">
+      <view class="key {{item.taken?'on':''}}" wx:for="{{rankButtons}}" wx:key="n" bindtap="assign" data-rank="{{item.n}}">{{item.n}}</view>
+    </view>
+    <view class="btn btn-fill" bindtap="submit">提交（{{view.length}} 人）</view>
+    <view class="sub center" style="margin-top:12rpx;">零键盘：名次唯一且连续，未填满不可提交</view>
+  </block>
+
+  <!-- 二次确认 -->
+  <block wx:elif="{{step==='confirm'}}">
+    <view class="banner o">请与选手共同核对后提交</view>
+    <view class="row" wx:for="{{confirmList}}" wx:key="name">
+      <text class="k">第 {{item.rank}} 名 · {{item.name}}</text>
+      <text class="v">+{{item.points}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="btn" bindtap="back">返回修改</view>
+    <view class="btn btn-fill" bindtap="confirmSubmit">确认提交</view>
+    <view class="sub center" style="margin-top:12rpx;">提交后 {{fixMin}} 分钟内可自行修正</view>
+  </block>
+
+  <!-- 回执 -->
+  <block wx:else>
+    <view class="card center">
+      <view class="big-check">✓</view>
+      <view class="h2" style="margin-top:12rpx;">成绩已提交</view>
+      <view class="sub">名次与积分已同步选手端</view>
+      <view class="divider"></view>
+      <view class="row"><text class="k">桌台</text><text class="v">{{no}}</text></view>
+      <view class="row" wx:for="{{confirmList}}" wx:key="name">
+        <text class="k">第 {{item.rank}} 名</text>
+        <text class="v">{{item.name}} +{{item.points}}</text>
+      </view>
+      <view class="sub" style="margin-top:12rpx;">提交后 {{fixMin}} 分钟内可修正，超时需运营审批。</view>
+    </view>
+  </block>
+</view>

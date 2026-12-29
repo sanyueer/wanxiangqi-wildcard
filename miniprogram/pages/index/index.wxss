@@ -1,0 +1,33 @@
+/* pages/index/index.wxss —— 首页专属样式（公共样式在 app.wxss） */
+.header { padding: 8rpx 0 24rpx; }
+
+.roles {
+  display: flex;
+  background: #E6F0FF;
+  border-radius: 14rpx;
+  padding: 6rpx;
+  margin-bottom: 24rpx;
+}
+.role {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #0052CC;
+  border-radius: 10rpx;
+}
+.role.on { background: #0052CC; color: #FFFFFF; font-weight: 700; }
+
+.entry {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 14rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 82, 204, 0.05);
+}
+.entry .ico { font-size: 44rpx; margin-right: 20rpx; }
+.entry .t { font-size: 30rpx; font-weight: 700; }
+.entry .d { font-size: 24rpx; color: #7A8699; }
+.entry .ar { margin-left: auto; color: #B6BFCC; font-size: 36rpx; }

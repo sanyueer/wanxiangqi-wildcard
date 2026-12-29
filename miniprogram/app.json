@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/rules/rules",
+    "pages/signup/signup",
+    "pages/draw/draw",
+    "pages/entry/entry",
+    "pages/walkin/walkin",
+    "pages/table/table",
+    "pages/record/record",
+    "pages/referee-login/referee-login",
+    "pages/referee-entry/referee-entry",
+    "pages/referee-tables/referee-tables",
+    "pages/referee-table/referee-table",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0052CC",
+    "navigationBarTitleText": "王者万象棋 S1 外卡赛",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F4F6FA",
+    "backgroundTextStyle": "light"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于校验选手是否到达场馆附近（入场确认与现场补位报名）"
+    }
+  },
+  "usingComponents": {
+    "countdown": "/components/countdown/countdown"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,44 @@
+<view class="page">
+  <!-- 入场确认看板（第一级） -->
+  <view class="card">
+    <view class="h3" style="margin-bottom:12rpx;">入场确认看板</view>
+    <view class="row"><text class="k">自助扫码确认</text><text class="v">{{entry.self}}</text></view>
+    <view class="row"><text class="k">工作人员补录</text><text class="v orange">{{entry.manual}}</text></view>
+    <view class="row"><text class="k">未确认（正选）</text><text class="v orange">{{entry.absent}}</text></view>
+    <view class="row"><text class="k">补位录取入场</text><text class="v">{{entry.walkinAdmitted}}</text></view>
+    <view class="row"><text class="k">定位超范围待复核</text><text class="v orange">{{entry.review}}</text></view>
+  </view>
+
+  <!-- 检索与补录 -->
+  <view class="card">
+    <view class="h3" style="margin-bottom:12rpx;">检索选手 · 身份核验 · 补录</view>
+    <view class="search-row">
+      <input class="field flex-1" style="margin-bottom:0;" placeholder="姓名 / 报名编号 / 手机号" placeholder-class="placeholder" value="{{keyword}}" bindinput="onInput" />
+      <view class="search-btn" bindtap="search">检索</view>
+    </view>
+
+    <view class="li {{selected && selected.regNo===item.regNo ? 'sel' : ''}}"
+          wx:for="{{results}}" wx:key="regNo" data-i="{{index}}" bindtap="pick">
+      <view>
+        <view>{{item.name}}　{{item.phone}}</view>
+        <view class="sub">证件后四位 {{item.idTail}} · {{item.source}} · {{item.distance}}</view>
+      </view>
+      <text class="tag o">{{item.status}}</text>
+    </view>
+    <view class="sub center" wx:if="{{results.length===0}}" style="padding:16rpx 0;">输入关键词检索选手</view>
+
+    <block wx:if="{{selected}}">
+      <view class="divider"></view>
+      <view class="label">补录原因（必选）</view>
+      <view class="reason-row">
+        <text class="tag {{selectedReason===item?'on':''}}" wx:for="{{reasons}}" wx:key="*this" data-v="{{item}}" bindtap="pickReason">{{item}}</text>
+      </view>
+      <view class="btn btn-fill" bindtap="confirm">确认补录</view>
+    </block>
+  </view>
+
+  <view class="card amber">
+    <view class="h4" style="color:#B36B00;">补录约束</view>
+    <view class="sub" style="margin-top:8rpx;">仅白名单工作人员可补录；须按编号/手机后四位/证件后四位核验姓名；需 5km 定位；原因必选；全量留痕。</view>
+  </view>
+</view>

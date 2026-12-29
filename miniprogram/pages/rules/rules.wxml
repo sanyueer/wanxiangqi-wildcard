@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="card">
+    <view class="h2">赛事规程</view>
+    <view class="sub" style="margin-bottom: 12rpx;">报名 · 抽签 · 签到 · 补位 · 计分规则</view>
+    <view class="rule-item">① 报名需完成<text style="color:#0052CC;">手机号验证 + 身份证实名</text>，并至少填写微信/QQ 号一项。</view>
+    <view class="rule-item">② 报名截止后<text style="color:#0052CC;">可验证随机抽取</text>正选名单，全员推送结果。</view>
+    <view class="rule-item">③ 正选选手须完成<text style="color:#0052CC;">入场确认</text>（扫码 + 5km 定位），未确认名额释放到补位池。</view>
+    <view class="rule-item">④ 空缺名额通过<text style="color:#FF9900;">现场扫码补位报名</text>补足，超额则现场公开抽取。</view>
+    <view class="rule-item">⑤ 每轮开赛前须<text style="color:#FF9900;">到桌签到</text>（扫桌码），到齐即开局。</view>
+    <view class="rule-item">⑥ 裁判<text style="color:#0052CC;">点选录入名次</text>，双确认后写入成绩并同步选手端。</view>
+  </view>
+
+  <view class="card">
+    <view class="h2">名次积分</view>
+    <view class="sub" style="margin-bottom: 12rpx;">每桌 {{config.perTable}} 人 · 共 {{config.rounds}} 轮</view>
+    <view class="point-grid">
+      <view class="point"><view class="pt">第 1 名</view><view class="pv">{{config.points[0]}}</view></view>
+      <view class="point"><view class="pt">第 2 名</view><view class="pv">{{config.points[1]}}</view></view>
+      <view class="point"><view class="pt">第 3 名</view><view class="pv">{{config.points[2]}}</view></view>
+      <view class="point o"><view class="pt">第 4 名</view><view class="pv">{{config.points[3]}}</view></view>
+    </view>
+    <view class="divider"></view>
+    <view class="h4">同分判定依次比较</view>
+    <view class="chain" style="margin-top: 12rpx;">
+      <text class="tag">第一名次数</text>
+      <text class="arrow">→</text>
+      <text class="tag">末轮名次</text>
+      <text class="arrow">→</text>
+      <text class="tag">对手平均分</text>
+      <text class="arrow">→</text>
+      <text class="tag o">加赛一局</text>
+    </view>
+  </view>
+
+  <view class="card tint">
+    <view class="h4">赛制参数（后台可配置）</view>
+    <view class="row"><text class="k">报名上限</text><text class="v">{{config.regLimit}}</text></view>
+    <view class="row"><text class="k">录取名额</text><text class="v">{{config.admitCount}}</text></view>
+    <view class="row"><text class="k">每桌人数 / 轮次</text><text class="v">{{config.perTable}} / {{config.rounds}}</text></view>
+    <view class="row"><text class="k">晋级人数</text><text class="v">前 {{config.advanceCount}} 名</text></view>
+    <view class="row"><text class="k">允许操作半径</text><text class="v">{{config.radius}} km</text></view>
+    <view class="row"><text class="k">录分修正时限</text><text class="v">{{config.scoreFixMin}} 分钟</text></view>
+  </view>
+</view>

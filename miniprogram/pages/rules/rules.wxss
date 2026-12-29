@@ -1,0 +1,32 @@
+.rule-item {
+  font-size: 28rpx;
+  line-height: 1.7;
+  padding: 10rpx 0;
+  border-bottom: 2rpx solid #EEF3FC;
+  color: #333333;
+}
+.rule-item:last-child { border-bottom: none; }
+
+.point-grid { display: flex; gap: 14rpx; }
+.point {
+  flex: 1;
+  border: 2rpx solid #0052CC;
+  border-radius: 12rpx;
+  padding: 18rpx 0;
+  text-align: center;
+  background: #FFFFFF;
+}
+.point.o { border-color: #FFE0B2; background: #FFF7EC; }
+.point .pt { font-size: 22rpx; color: #7A8699; }
+.point.o .pt { color: #B36B00; }
+.point .pv {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #0052CC;
+  font-family: Consolas, Menlo, monospace;
+  line-height: 1.2;
+}
+.point.o .pv { color: #FF9900; }
+
+.chain { display: flex; flex-wrap: wrap; align-items: center; }
+.arrow { color: #B6BFCC; margin: 0 6rpx; }

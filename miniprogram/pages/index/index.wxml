@@ -1,0 +1,73 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="h1">王者万象棋 S1 外卡赛</view>
+    <view class="sub">外卡赛赛事小程序 · 学习原型</view>
+  </view>
+
+  <!-- 角色切换：一个 demo 同时演示三个端 -->
+  <view class="roles">
+    <view class="role {{role==='player' ? 'on' : ''}}" data-role="player" bindtap="switchRole">选手端</view>
+    <view class="role {{role==='referee' ? 'on' : ''}}" data-role="referee" bindtap="switchRole">裁判端</view>
+    <view class="role {{role==='admin' ? 'on' : ''}}" data-role="admin" bindtap="switchRole">运营后台</view>
+  </view>
+
+  <!-- ========== 选手端 ========== -->
+  <block wx:if="{{role==='player'}}">
+    <view class="card">
+      <view class="row-between">
+        <view class="h3">我的报名单</view>
+        <view class="tag">{{statusText}}</view>
+      </view>
+      <view class="divider"></view>
+      <view class="row"><text class="k">报名编号</text><text class="v">{{me.regNo}}</text></view>
+      <view class="row"><text class="k">姓名</text><text class="v">{{me.name}}</text></view>
+      <view class="row"><text class="k">手机号</text><text class="v">{{me.phone}}</text></view>
+      <view class="row"><text class="k">当前积分</text><text class="v">{{me.points}} 分 · 第 {{me.rank}} 名</text></view>
+    </view>
+
+    <view class="banner">{{nextHint}}</view>
+
+    <view class="h3" style="margin: 8rpx 0 16rpx;">全流程入口</view>
+    <view class="entry" wx:for="{{entries}}" wx:key="url" bindtap="go" data-url="{{item.url}}">
+      <view class="ico">{{item.icon}}</view>
+      <view class="flex-1">
+        <view class="t">{{item.title}}</view>
+        <view class="d">{{item.desc}}</view>
+      </view>
+      <view class="ar">›</view>
+    </view>
+  </block>
+
+  <!-- ========== 裁判端 ========== -->
+  <block wx:elif="{{role==='referee'}}">
+    <view class="card">
+      <view class="h3">裁判工作台</view>
+      <view class="sub" style="margin: 8rpx 0 20rpx;">裁判 王 · 名下 3 张桌台（T-03 / T-04 / T-05）</view>
+      <view class="btn btn-fill" bindtap="go" data-url="/pages/referee-tables/referee-tables">我的桌台清单</view>
+      <view class="btn" bindtap="go" data-url="/pages/referee-entry/referee-entry">入场确认工作台</view>
+      <view class="btn" bindtap="go" data-url="/pages/referee-login/referee-login">权限激活（演示）</view>
+    </view>
+    <view class="card tint">
+      <view class="h4">裁判能做什么？</view>
+      <view class="sub" style="margin-top:8rpx;">到桌核验 / 代录到桌 · 点选录入名次 · 二次确认回读 · 限时修正 · 异常上报</view>
+    </view>
+  </block>
+
+  <!-- ========== 运营后台 ========== -->
+  <block wx:else>
+    <view class="card">
+      <view class="h3">运营后台</view>
+      <view class="sub" style="margin: 8rpx 0 20rpx;">赛制配置 · 名单与抽签 · 现场调度 · 补位抽取 · 成绩与日志</view>
+      <view class="btn btn-fill" bindtap="go" data-url="/pages/admin/admin">进入运营后台</view>
+    </view>
+    <view class="card amber">
+      <view class="h4" style="color:#B36B00;">运营能做什么？</view>
+      <view class="sub" style="margin-top:8rpx;">管理报名与名额 · 执行抽签 · 现场补位抽取 · 分组排桌发布 · 成绩审核发布 · 权限与日志</view>
+    </view>
+  </block>
+
+  <!-- 重置 -->
+  <view class="btn btn-sm" bindtap="reset">重置演示数据</view>
+  <view class="sub center" style="margin-top:16rpx;">学习提示：数据为本地 mock，操作会写入本地缓存</view>
+</view>

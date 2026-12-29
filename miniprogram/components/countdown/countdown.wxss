@@ -1,0 +1,4 @@
+.cd {
+  font-family: Consolas, Menlo, "Courier New", monospace;
+  font-weight: 700;
+}
